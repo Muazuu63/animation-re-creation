@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Temporary browser profiles
+.chrome_profile/
+.chrome_profile2/
+.chrome_profile*/
+
+# Temporary render files
+temp_video.mp4
+temp_video2.mp4
+temp_video*.mp4
+*.raw

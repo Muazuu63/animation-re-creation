@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rich Dad Poor Dad (Bengali Story) - 2D Clean Remake</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #0b0f19;
+      color: #e2e8f0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px;
+    }
+    header { text-align: center; margin-bottom: 20px; }
+    header h1 { font-size: 24px; color: #f8fafc; margin-bottom: 6px; }
+    header p { font-size: 14px; color: #94a3b8; }
+    .player-card {
+      background: #161f30;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+      border: 1px solid #283548;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .canvas-container {
+      width: 360px;
+      height: 640px;
+      background: #000;
+    }
+    canvas { width: 100%; height: 100%; display: block; }
+    .controls {
+      width: 100%;
+      background: #111827;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-top: 1px solid #1f2937;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #374151;
+      border-radius: 4px;
+      cursor: pointer;
+      position: relative;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #10b981;
+      border-radius: 4px;
+    }
+    .btn-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn {
+      background: #10b981;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .time { font-family: monospace; font-size: 13px; color: #9ca3af; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎬 একজন ধনী, একজন ঋণী (Rich Dad Poor Dad)</h1>
+    <p>১০০% ক্লিন ২ডি অ্যানিমেশন প্লেয়ার (৯:১৬ ফরম্যাট)</p>
+  </header>
+
+  <div class="player-card">
+    <div class="canvas-container">
+      <canvas id="canvas" width="720" height="1280"></canvas>
+    </div>
+    <div class="controls">
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="playBtn">▶ প্লে করুন</button>
+        <span class="time" id="timeLabel">00:00 / 02:13</span>
+      </div>
+    </div>
+  </div>
+
+  <audio id="audioTrack" src="audio.mp3" preload="auto"></audio>
+
+  <script src="src/characters2.js"></script>
+  <script src="src/scenes2.js"></script>
+  <script src="src/engine2.js"></script>
+
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const audio = document.getElementById('audioTrack');
+    const playBtn = document.getElementById('playBtn');
+    const progressBar = document.getElementById('progressBar');
+    const progressFill = document.getElementById('progressFill');
+    const timeLabel = document.getElementById('timeLabel');
+
+    const TOTAL = 133.12;
+    let playing = false;
+
+    function render(t) {
+      renderFrame2(ctx, t);
+      const pct = (t / TOTAL) * 100;
+      progressFill.style.width = pct + '%';
+      const m = Math.floor(t / 60);
+      const s = Math.floor(t % 60);
+      timeLabel.innerText = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')} / 02:13`;
+    }
+
+    function loop() {
+      if (playing) {
+        render(audio.currentTime);
+        if (audio.ended || audio.currentTime >= TOTAL) {
+          playing = false;
+          playBtn.innerText = '▶ প্লে করুন';
+          return;
+        }
+        requestAnimationFrame(loop);
+      }
+    }
+
+    playBtn.onclick = () => {
+      if (playing) {
+        audio.pause();
+        playing = false;
+        playBtn.innerText = '▶ প্লে করুন';
+      } else {
+        audio.play();
+        playing = true;
+        playBtn.innerText = '⏸ পজ করুন';
+        requestAnimationFrame(loop);
+      }
+    };
+
+    progressBar.onclick = (e) => {
+      const rect = progressBar.getBoundingClientRect();
+      const pos = (e.clientX - rect.left) / rect.width;
+      audio.currentTime = pos * TOTAL;
+      render(audio.currentTime);
+    };
+
+    render(0);
+  </script>
+</body>
+</html>

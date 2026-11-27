@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>Clean Render Harness</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #000;
+      overflow: hidden;
+    }
+    #canvas {
+      width: 720px;
+      height: 1280px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" width="720" height="1280"></canvas>
+
+  <script src="src/subtitles.js"></script>
+  <script src="src/characters.js"></script>
+  <script src="src/scenes.js"></script>
+  <script src="src/engine.js"></script>
+
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const TOTAL_DURATION = 91.62;
+    const FPS = 30;
+    const TOTAL_FRAMES = Math.ceil(TOTAL_DURATION * FPS);
+
+    window.startRender = async function() {
+      console.log('Connecting to WebSocket server...');
+      const ws = new WebSocket('ws://localhost:3333');
+      ws.binaryType = 'arraybuffer';
+
+      await new Promise((resolve, reject) => {
+        ws.onopen = resolve;
+        ws.onerror = reject;
+      });
+
+      console.log('Connected! Rendering total frames:', TOTAL_FRAMES);
+
+      for (let f = 0; f < TOTAL_FRAMES; f++) {
+        const t = f / FPS;
+        // renderFrame with showText = false (completely clean: no watermark, no logo, no text)
+        renderFrame(ctx, t, false);
+
+        const blob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', 0.92));
+        const buf = await blob.arrayBuffer();
+
+        // Send frame and wait for server ACK
+        await new Promise(resolve => {
+          ws.onmessage = () => resolve();
+          ws.send(buf);
+        });
+
+        if (f % 150 === 0 || f === TOTAL_FRAMES - 1) {
+          console.log(`Rendered frame ${f}/${TOTAL_FRAMES}`);
+        }
+      }
+
+      ws.send('DONE');
+      console.log('Finished all frames. Sent DONE signal.');
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(window.startRender, 500);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2D Vector Story Animation Re-Creation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #0f1117;
+      color: #e2e8f0;
+      font-family: 'Hind Siliguri', 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: 26px;
+      color: #f8fafc;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    header p {
+      font-size: 15px;
+      color: #94a3b8;
+    }
+
+    .main-container {
+      display: flex;
+      flex-direction: row;
+      gap: 32px;
+      max-width: 1200px;
+      width: 100%;
+      justify-content: center;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .video-card {
+      background: #1e222d;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+      border: 1px solid #2d3748;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .canvas-container {
+      position: relative;
+      width: 360px;
+      height: 640px;
+      background: #000;
+      overflow: hidden;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: pointer;
+    }
+
+    .controls-overlay {
+      width: 100%;
+      background: #181b24;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-top: 1px solid #2d3748;
+    }
+
+    .progress-bar-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 8px;
+      background: #334155;
+      border-radius: 4px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b82f6, #60a5fa);
+      border-radius: 4px;
+      transition: width 0.05s linear;
+    }
+
+    .time-label {
+      font-size: 13px;
+      font-family: monospace;
+      color: #cbd5e1;
+      min-width: 85px;
+      text-align: right;
+    }
+
+    .button-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .btn {
+      background: #3b82f6;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn:hover {
+      background: #2563eb;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #334155;
+      color: #cbd5e1;
+    }
+
+    .btn-secondary:hover {
+      background: #475569;
+    }
+
+    .side-panel {
+      flex: 1;
+      min-width: 320px;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: #1e222d;
+      border: 1px solid #2d3748;
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .card h2 {
+      font-size: 18px;
+      margin-bottom: 12px;
+      color: #60a5fa;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .scene-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 380px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+
+    .scene-item {
+      background: #283042;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      transition: all 0.15s ease;
+      border: 1px solid transparent;
+    }
+
+    .scene-item:hover {
+      background: #334155;
+      border-color: #60a5fa;
+    }
+
+    .scene-item.active {
+      background: #1e3a5f;
+      border-color: #3b82f6;
+      color: #93c5fd;
+      font-weight: bold;
+    }
+
+    .scene-item span.time {
+      font-size: 12px;
+      color: #94a3b8;
+      font-family: monospace;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      background: #0284c7;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🎬 2D ভেক্টর অ্যানিমেশন রি-ক্রিয়েশন</h1>
+    <p>সম্পূর্ণ কোডভিত্তিক ও স্বয়ংক্রিয় ২ডি অ্যানিমেশন প্লেয়ার (৯:১৬ ফরম্যাট)</p>
+  </header>
+
+  <div class="main-container">
+    <!-- Video Player Card -->
+    <div class="video-card">
+      <div class="canvas-container" id="container">
+        <canvas id="animCanvas" width="720" height="1280"></canvas>
+      </div>
+
+      <div class="controls-overlay">
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="progressBar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="time-label" id="timeLabel">00:00 / 01:31</div>
+        </div>
+
+        <div class="button-row">
+          <button class="btn" id="playBtn">▶ প্লে করুন</button>
+          <button class="btn btn-secondary" id="restartBtn">↺ শুরু থেকে</button>
+          <button class="btn btn-secondary" id="muteBtn">🔊 সাউন্ড</button>
+          <button class="btn btn-secondary" id="fullscreenBtn">⛶ ফুলস্ক্রিন</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Side Panel (Scene Timeline & Info) -->
+    <div class="side-panel">
+      <div class="card">
+        <h2>📑 সিন সিলেকশন (Scene Navigator)</h2>
+        <div class="scene-list" id="sceneList">
+          <!-- Dynamically populated scenes -->
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>⚙️ রেন্ডারিং ও এক্সপোর্ট নির্দেশিকা</h2>
+        <p style="font-size: 14px; color: #cbd5e1; line-height: 1.6;">
+          এটি সম্পূর্ণ কোডভিত্তিক (Canvas 2D + SVG) অ্যানিমেশন। সরাসরি এমপি৪ (MP4) ভিডিও জেনারেট করতে আপনার টার্মিনালে রান করুন:
+        </p>
+        <pre style="background: #0f1117; padding: 10px 14px; border-radius: 8px; margin-top: 10px; font-size: 13px; color: #38bdf8;">node render.js</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio Element -->
+  <audio id="audioTrack" src="audio.mp3" preload="auto"></audio>
+
+  <!-- Scripts -->
+  <script src="src/subtitles.js"></script>
+  <script src="src/characters.js"></script>
+  <script src="src/scenes.js"></script>
+  <script src="src/engine.js"></script>
+
+  <script>
+    const canvas = document.getElementById('animCanvas');
+    const ctx = canvas.getContext('2d');
+    const audio = document.getElementById('audioTrack');
+    const playBtn = document.getElementById('playBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const muteBtn = document.getElementById('muteBtn');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const progressBar = document.getElementById('progressBar');
+    const progressFill = document.getElementById('progressFill');
+    const timeLabel = document.getElementById('timeLabel');
+    const sceneListContainer = document.getElementById('sceneList');
+
+    const TOTAL_DURATION = 91.62;
+    let isPlaying = false;
+    let currentTime = 0;
+    let animFrameId = null;
+
+    const SCENE_NAMES = [
+      { name: "১. রাস্তায় ভিক্ষুককে ১০০ টাকা দান", start: 0.0, end: 7.0 },
+      { name: "২. বন্ধুদের সাথে চায়ের দোকানে গর্ব", start: 7.0, end: 15.0 },
+      { name: "৩. বাসায় কাজের ছেলের বেতন চাওয়া", start: 15.0, end: 23.0 },
+      { name: "৪. গেটে ১০০ টাকা বের করে দেওয়া", start: 23.0, end: 42.0 },
+      { name: "৫. দয়া বনাম ন্যায্য প্রাপ্য (ডায়াগ্রাম)", start: 42.0, end: 54.5 },
+      { name: "৬. দাঁড়িপাল্লা: দান বনাম ৫ দিনের দায়", start: 54.5, end: 68.0 },
+      { name: "৭. পবিত্র কুরআন ও আমানতের হক", start: 68.0, end: 78.0 },
+      { name: "৮. রাতের চিন্তা ও লাখ টাকার স্বপ্ন", start: 78.0, end: 87.0 },
+      { name: "৯. চূড়ান্ত প্রশ্ন ও আত্মোপলব্ধি", start: 87.0, end: 91.6 }
+    ];
+
+    // Populate scene list
+    SCENE_NAMES.forEach((sc, idx) => {
+      const item = document.createElement('div');
+      item.className = 'scene-item';
+      item.id = `scene-item-${idx}`;
+      item.innerHTML = `<span>${sc.name}</span><span class="time">${formatTime(sc.start)}</span>`;
+      item.onclick = () => seekTo(sc.start);
+      sceneListContainer.appendChild(item);
+    });
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateUI() {
+      const progress = (currentTime / TOTAL_DURATION) * 100;
+      progressFill.style.width = `${progress}%`;
+      timeLabel.innerText = `${formatTime(currentTime)} / ${formatTime(TOTAL_DURATION)}`;
+
+      // Highlight active scene
+      SCENE_NAMES.forEach((sc, idx) => {
+        const el = document.getElementById(`scene-item-${idx}`);
+        if (el) {
+          if (currentTime >= sc.start && currentTime < sc.end) {
+            el.classList.add('active');
+          } else {
+            el.classList.remove('active');
+          }
+        }
+      });
+    }
+
+    function loop() {
+      if (isPlaying) {
+        currentTime = audio.currentTime;
+        if (currentTime >= TOTAL_DURATION || audio.ended) {
+          pause();
+          currentTime = TOTAL_DURATION;
+        }
+      }
+
+      renderFrame(ctx, currentTime);
+      updateUI();
+
+      if (isPlaying) {
+        animFrameId = requestAnimationFrame(loop);
+      }
+    }
+
+    function play() {
+      isPlaying = true;
+      audio.play().catch(e => console.log('Audio autoplay prevented:', e));
+      playBtn.innerText = '⏸ পজ করুন';
+      animFrameId = requestAnimationFrame(loop);
+    }
+
+    function pause() {
+      isPlaying = false;
+      audio.pause();
+      playBtn.innerText = '▶ প্লে করুন';
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+    }
+
+    function seekTo(targetTime) {
+      currentTime = Math.max(0, Math.min(TOTAL_DURATION, targetTime));
+      audio.currentTime = currentTime;
+      renderFrame(ctx, currentTime);
+      updateUI();
+    }
+
+    playBtn.onclick = () => {
+      if (isPlaying) pause();
+      else play();
+    };
+
+    restartBtn.onclick = () => {
+      seekTo(0);
+      play();
+    };
+
+    muteBtn.onclick = () => {
+      audio.muted = !audio.muted;
+      muteBtn.innerText = audio.muted ? '🔇 আনমিউট' : '🔊 সাউন্ড';
+    };
+
+    fullscreenBtn.onclick = () => {
+      const container = document.getElementById('container');
+      if (!document.fullscreenElement) {
+        container.requestFullscreen().catch(err => console.log(err));
+      } else {
+        document.exitFullscreen();
+      }
+    };
+
+    progressBar.onclick = (e) => {
+      const rect = progressBar.getBoundingClientRect();
+      const pos = (e.clientX - rect.left) / rect.width;
+      seekTo(pos * TOTAL_DURATION);
+    };
+
+    canvas.onclick = () => {
+      if (isPlaying) pause();
+      else play();
+    };
+
+    // Initial render
+    currentTime = 0;
+    renderFrame(ctx, 0);
+    updateUI();
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "animation-recreation",
+  "version": "1.0.0",
+  "description": "Automated 2D Vector Animation Video Generator in Bengali",
+  "main": "render.js",
+  "scripts": {
+    "start": "node render.js",
+    "render": "node render.js",
+    "preview": "node server.js"
+  },
+  "keywords": [
+    "animation",
+    "2d",
+    "canvas",
+    "ffmpeg",
+    "video-generation"
+  ],
+  "author": "Antigravity",
+  "license": "ISC",
+  "dependencies": {
+    "ws": "^8.23.0"
+  }
+}
