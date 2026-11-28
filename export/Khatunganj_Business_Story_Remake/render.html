@@ -37,6 +37,12 @@
 
     let currentFrame = 0;
 
+    window.onerror = (msg, url, line) => {
+      if (ws.readyState === WebSocket.OPEN) {
+        ws.send('ERROR: ' + msg + ' at line ' + line);
+      }
+    };
+
     ws.onopen = () => {
       console.log('Connected to render server. Starting render...');
       renderNextFrame();
@@ -55,14 +61,24 @@
     };
 
     function renderNextFrame() {
-      const time = currentFrame / FPS;
-      renderScene(ctx, time, 720, 1280);
+      try {
+        const time = currentFrame / FPS;
+        renderScene(ctx, time, 720, 1280);
 
-      canvas.toBlob((blob) => {
-        blob.arrayBuffer().then((buffer) => {
-          ws.send(buffer);
-        });
-      }, 'image/jpeg', 0.90);
+        canvas.toBlob((blob) => {
+          if (!blob) {
+            ws.send('ERROR: Canvas blob is null at frame ' + currentFrame);
+            return;
+          }
+          blob.arrayBuffer().then((buffer) => {
+            ws.send(buffer);
+          }).catch(err => {
+            ws.send('ERROR: arrayBuffer failed: ' + err);
+          });
+        }, 'image/jpeg', 0.90);
+      } catch (err) {
+        ws.send('ERROR in renderNextFrame: ' + err);
+      }
     }
   </script>
 </body>

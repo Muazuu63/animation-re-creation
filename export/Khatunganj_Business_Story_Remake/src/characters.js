@@ -892,3 +892,228 @@ export function drawCargoTruck(ctx, x, y, scale = 1, options = {}) {
 
   ctx.restore();
 }
+
+/**
+ * Tea Vendor (চা ওয়ালা) selling hot tea from aluminium kettle
+ */
+export function drawTeaVendor(ctx, x, y, scale = 1, options = {}) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+
+  const skinColor = '#b47b55';
+  const shirtColor = '#0284c7'; // Blue shirt/vest
+  const lungiColor = '#ca8a04'; // Mustard/brown lungi
+
+  // Lungi
+  ctx.fillStyle = lungiColor;
+  ctx.beginPath();
+  ctx.roundRect(-14, 42, 28, 58, 4);
+  ctx.fill();
+  // Lungi pattern stripes
+  ctx.strokeStyle = 'rgba(0,0,0,0.2)';
+  ctx.lineWidth = 1.5;
+  for (let ly = 48; ly <= 95; ly += 10) {
+    ctx.beginPath();
+    ctx.moveTo(-14, ly);
+    ctx.lineTo(14, ly);
+    ctx.stroke();
+  }
+
+  // Bare legs & slippers
+  ctx.fillStyle = skinColor;
+  ctx.fillRect(-10, 100, 7, 26);
+  ctx.fillRect(3, 100, 7, 26);
+  ctx.fillStyle = '#1e293b';
+  ctx.beginPath();
+  ctx.ellipse(-7, 126, 7, 3, 0, 0, Math.PI * 2);
+  ctx.ellipse(6, 126, 7, 3, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Torso / Shirt
+  ctx.fillStyle = shirtColor;
+  ctx.beginPath();
+  ctx.roundRect(-18, -15, 36, 58, 5);
+  ctx.fill();
+
+  // Gamcha over shoulder
+  ctx.fillStyle = '#dc2626';
+  ctx.beginPath();
+  ctx.roundRect(-16, -18, 8, 45, 2);
+  ctx.fill();
+
+  // Left arm holding tea glass
+  ctx.fillStyle = shirtColor;
+  ctx.beginPath();
+  ctx.roundRect(-26, -12, 9, 36, 4);
+  ctx.fill();
+  ctx.fillStyle = skinColor;
+  ctx.beginPath();
+  ctx.arc(-22, 26, 5, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Glass of tea in left hand
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+  ctx.beginPath();
+  ctx.moveTo(-28, 16);
+  ctx.lineTo(-16, 16);
+  ctx.lineTo(-18, 30);
+  ctx.lineTo(-26, 30);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = '#94a3b8';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  // Amber hot tea inside
+  ctx.fillStyle = '#b45309';
+  ctx.fillRect(-26, 20, 9, 8);
+
+  // Right arm holding kettle
+  ctx.fillStyle = shirtColor;
+  ctx.beginPath();
+  ctx.roundRect(17, -14, 9, 32, 4);
+  ctx.fill();
+  ctx.fillStyle = skinColor;
+  ctx.beginPath();
+  ctx.arc(22, 20, 5, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Aluminium Tea Kettle (কেটলি)
+  const kx = 30;
+  const ky = 26;
+  ctx.fillStyle = '#94a3b8'; // Aluminium silver
+  ctx.strokeStyle = '#475569';
+  ctx.lineWidth = 1.5;
+
+  // Kettle body
+  ctx.beginPath();
+  ctx.ellipse(kx, ky, 18, 14, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Kettle base
+  ctx.fillStyle = '#64748b';
+  ctx.fillRect(kx - 12, ky + 10, 24, 4);
+
+  // Kettle lid & knob
+  ctx.fillStyle = '#cbd5e1';
+  ctx.beginPath();
+  ctx.arc(kx, ky - 12, 8, Math.PI, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#1e293b';
+  ctx.beginPath();
+  ctx.arc(kx, ky - 13, 2.5, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Handle
+  ctx.strokeStyle = '#334155';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(kx, ky - 4, 18, Math.PI * 1.1, Math.PI * 1.9);
+  ctx.stroke();
+
+  // Kettle curved spout
+  ctx.fillStyle = '#94a3b8';
+  ctx.strokeStyle = '#475569';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(kx + 14, ky - 4);
+  ctx.quadraticCurveTo(kx + 28, ky - 12, kx + 32, ky - 20);
+  ctx.lineTo(kx + 28, ky - 22);
+  ctx.quadraticCurveTo(kx + 22, ky - 10, kx + 10, ky + 4);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Steam (ধোঁয়া) rising from spout
+  const animTime = options.time || 0;
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+  ctx.lineWidth = 2;
+  for (let s = 0; s < 3; s++) {
+    const sOffset = (animTime * 30 + s * 15) % 45;
+    const sx = kx + 30 + Math.sin(animTime * 3 + s) * 6;
+    const sy = ky - 22 - sOffset;
+    ctx.beginPath();
+    ctx.moveTo(sx, sy);
+    ctx.quadraticCurveTo(sx + 8, sy - 8, sx, sy - 16);
+    ctx.stroke();
+  }
+
+  // Head
+  ctx.fillStyle = skinColor;
+  ctx.fillRect(-5, -24, 10, 10);
+  ctx.beginPath();
+  ctx.arc(0, -38, 16, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Hair
+  ctx.fillStyle = '#18181b';
+  ctx.beginPath();
+  ctx.arc(0, -42, 16, Math.PI * 0.8, Math.PI * 2.2);
+  ctx.fill();
+
+  // Eyes & Smile
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.arc(-5, -38, 3.5, 0, Math.PI * 2);
+  ctx.arc(5, -38, 3.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#0f172a';
+  ctx.beginPath();
+  ctx.arc(-5, -38, 2, 0, Math.PI * 2);
+  ctx.arc(5, -38, 2, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#991b1b';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(0, -31, 4, 0.2, Math.PI - 0.2);
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+/**
+ * Empty Cash Drawer (ফাঁকা ক্যাশ ড্রয়ার)
+ */
+export function drawCashDrawerEmpty(ctx, x, y, scale = 1) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+
+  // Outer wooden drawer box
+  ctx.fillStyle = '#78350f';
+  ctx.strokeStyle = '#451a03';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.roundRect(-70, -35, 140, 70, 6);
+  ctx.fill();
+  ctx.stroke();
+
+  // Drawer compartments (empty!)
+  ctx.fillStyle = '#451a03';
+  ctx.fillRect(-62, -27, 36, 54);
+  ctx.fillRect(-20, -27, 36, 54);
+  ctx.fillRect(22, -27, 40, 54);
+
+  // Coin dividers
+  ctx.strokeStyle = '#78350f';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(-62, -27, 36, 54);
+  ctx.strokeRect(-20, -27, 36, 54);
+  ctx.strokeRect(22, -27, 40, 54);
+
+  // Red tag inside
+  ctx.fillStyle = '#fee2e2';
+  ctx.beginPath();
+  ctx.roundRect(-45, -12, 90, 24, 4);
+  ctx.fill();
+  ctx.fillStyle = '#dc2626';
+  ctx.font = 'bold 13px "Nirmala UI", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('ড্রয়ার শূন্য • ক্যাশ নেই!', 0, 0);
+
+  ctx.restore();
+}
+

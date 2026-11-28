@@ -78,7 +78,6 @@ const ffmpeg = spawn('ffmpeg', [
 ]);
 
 ffmpeg.stderr.on('data', (d) => {
-  // Silent FFmpeg logs unless critical error
   const msg = d.toString();
   if (msg.includes('Error') || msg.includes('fatal')) {
     console.error('FFmpeg error:', msg);
@@ -102,7 +101,7 @@ wss.on('connection', (ws) => {
     }
 
     frameCount++;
-    if (frameCount % 1500 === 0 || frameCount === TOTAL_FRAMES || frameCount === 1) {
+    if (frameCount % 1000 === 0 || frameCount === TOTAL_FRAMES || frameCount === 1) {
       const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
       const fps = (frameCount / elapsed).toFixed(1);
       const pct = ((frameCount / TOTAL_FRAMES) * 100).toFixed(1);
@@ -110,14 +109,12 @@ wss.on('connection', (ws) => {
       console.log(`Progress: ${frameCount}/${TOTAL_FRAMES} frames (${pct}%) at ${fps} fps | Elapsed: ${elapsed}s | ETA: ${eta}s`);
     }
 
-    const canAcceptMore = ffmpeg.stdin.write(data);
-    if (canAcceptMore) {
-      ws.send('K');
-    } else {
-      ffmpeg.stdin.once('drain', () => {
+    // Direct completion callback: NEVER hangs on backpressure
+    ffmpeg.stdin.write(data, () => {
+      if (ws.readyState === WebSocket.OPEN) {
         ws.send('K');
-      });
-    }
+      }
+    });
   });
 
   ws.on('error', (err) => console.error('WebSocket client error:', err));
