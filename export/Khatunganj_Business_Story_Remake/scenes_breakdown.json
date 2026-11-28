@@ -1,0 +1,79 @@
+[
+  {
+    "id": 0,
+    "start": 0,
+    "end": 46.433333,
+    "mid": 23.2166665,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Khatunganj_Business_Story_Remake\\cut_frames/scene_00_mid_23.2s.jpg"
+  },
+  {
+    "id": 1,
+    "start": 46.433333,
+    "end": 81.733333,
+    "mid": 64.083333,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Khatunganj_Business_Story_Remake\\cut_frames/scene_01_mid_64.1s.jpg"
+  },
+  {
+    "id": 2,
+    "start": 81.733333,
+    "end": 211.466667,
+    "mid": 146.6,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Khatunganj_Business_Story_Remake\\cut_frames/scene_02_mid_146.6s.jpg"
+  },
+  {
+    "id": 3,
+    "start": 211.466667,
+    "end": 276.4,
+    "mid": 243.9333335,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Khatunganj_Business_Story_Remake\\cut_frames/scene_03_mid_243.9s.jpg"
+  },
+  {
+    "id": 4,
+    "start": 276.4,
+    "end": 414.666667,
+    "mid": 345.5333335,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Khatunganj_Business_Story_Remake\\cut_frames/scene_04_mid_345.5s.jpg"
+  },
+  {
+    "id": 5,
+    "start": 414.666667,
+    "end": 536.033333,
+    "mid": 475.35,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Khatunganj_Business_Story_Remake\\cut_frames/scene_05_mid_475.4s.jpg"
+  },
+  {
+    "id": 6,
+    "start": 536.033333,
+    "end": 649.7,
+    "mid": 592.8666665000001,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Khatunganj_Business_Story_Remake\\cut_frames/scene_06_mid_592.9s.jpg"
+  },
+  {
+    "id": 7,
+    "start": 649.7,
+    "end": 784.6,
+    "mid": 717.1500000000001,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Khatunganj_Business_Story_Remake\\cut_frames/scene_07_mid_717.2s.jpg"
+  },
+  {
+    "id": 8,
+    "start": 784.6,
+    "end": 902.266667,
+    "mid": 843.4333335,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Khatunganj_Business_Story_Remake\\cut_frames/scene_08_mid_843.4s.jpg"
+  },
+  {
+    "id": 9,
+    "start": 902.266667,
+    "end": 1103.066667,
+    "mid": 1002.666667,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Khatunganj_Business_Story_Remake\\cut_frames/scene_09_mid_1002.7s.jpg"
+  },
+  {
+    "id": 10,
+    "start": 1103.066667,
+    "end": 1257.233,
+    "mid": 1180.1498335,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Khatunganj_Business_Story_Remake\\cut_frames/scene_10_mid_1180.1s.jpg"
+  }
+]
