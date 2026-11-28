@@ -6,8 +6,10 @@
 - Complete all design, coding, rendering, audio syncing, and file verification autonomously before reporting final results.
 
 ## 2. Video & Animation Standards (ভিডিও ও অ্যানিমেশন নীতিমালা)
-- **NO WATERMARKS, LOGOS, OR UNWANTED TEXT**:
-  - Generated animation videos must be 100% clean and free of watermarks, channel logos, or on-screen text overlays, unless the user explicitly requests them.
+- **MANDATORY CAPTIONS / SUBTITLES (ক্যাপশন ও সাবটাইটেল বাধ্যতামূলক)**:
+  - প্রতিটি ভিডিওতেই ভয়েসওভার ও সংলাপের সাথে হুবহু মিল রেখে পরিষ্কার, আকর্ষণীয় বাংলা ক্যাপশন (captions / subtitles) ও টেক্সট থাকতে হবে।
+- **NO WATERMARKS OR LOGOS (কোনো ওয়াটারমার্ক বা চ্যানেল লোগো নয়)**:
+  - ভিডিওতে কোনো ওয়াটারমার্ক, চ্যানেল লোগো বা বাহ্যিক ব্র্যান্ডিং থাকবে না; শুধু গল্পের প্রয়োজনীয় অন-স্ক্রিন বাংলা ক্যাপশন ও টেক্সট থাকবে।
 - **Aspect Ratio & Quality**:
   - Vertical 9:16 format (720x1280 or 1080x1920) at 30 FPS.
   - Crisp vector art rendering (Canvas 2D / SVG / Headless Chromium).
