@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Render Saimon Quran Story</title>
+  <style>
+    body {
+      margin: 0;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    canvas {
+      width: 360px;
+      height: 640px;
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="c" width="720" height="1280"></canvas>
+  <script type="module">
+    import { renderScene } from './src/scenes.js';
+
+    const canvas = document.getElementById('c');
+    const ctx = canvas.getContext('2d');
+
+    const FPS = 30;
+    const TOTAL_DURATION = 622.60;
+    const TOTAL_FRAMES = Math.ceil(TOTAL_DURATION * FPS); // 18678 frames
+
+    const ws = new WebSocket('ws://127.0.0.1:8096');
+    ws.binaryType = 'arraybuffer';
+
+    let currentFrame = 0;
+
+    window.onerror = (msg, url, line) => {
+      if (ws.readyState === WebSocket.OPEN) {
+        ws.send('ERROR: ' + msg + ' at line ' + line);
+      }
+    };
+
+    ws.onopen = () => {
+      console.log('Connected to render server. Starting render...');
+      renderNextFrame();
+    };
+
+    ws.onmessage = (event) => {
+      // Server acknowledged previous frame ('K')
+      if (event.data === 'K') {
+        currentFrame++;
+        if (currentFrame >= TOTAL_FRAMES) {
+          ws.send('DONE');
+        } else {
+          renderNextFrame();
+        }
+      }
+    };
+
+    function renderNextFrame() {
+      const time = currentFrame / FPS;
+      renderScene(ctx, time, 720, 1280);
+
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          ws.send('ERROR: failed to generate blob at frame ' + currentFrame);
+          return;
+        }
+        blob.arrayBuffer().then((buf) => {
+          if (ws.readyState === WebSocket.OPEN) {
+            ws.send(buf);
+          }
+        });
+      }, 'image/jpeg', 0.90);
+    }
+  </script>
+</body>
+</html>

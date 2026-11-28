@@ -1,0 +1,233 @@
+[
+  {
+    "start": 0,
+    "end": 2.8,
+    "id": 0,
+    "mid": 1.4,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_00_mid_1.4s.jpg"
+  },
+  {
+    "start": 2.8,
+    "end": 8.666667,
+    "id": 1,
+    "mid": 5.7333335000000005,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_01_mid_5.7s.jpg"
+  },
+  {
+    "start": 8.666667,
+    "end": 20.7,
+    "id": 2,
+    "mid": 14.6833335,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_02_mid_14.7s.jpg"
+  },
+  {
+    "start": 20.7,
+    "end": 48.833333,
+    "id": 3,
+    "mid": 34.7666665,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_03_mid_34.8s.jpg"
+  },
+  {
+    "start": 48.833333,
+    "end": 56.933333,
+    "id": 4,
+    "mid": 52.883333,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_04_mid_52.9s.jpg"
+  },
+  {
+    "start": 56.933333,
+    "end": 62.5,
+    "id": 5,
+    "mid": 59.7166665,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_05_mid_59.7s.jpg"
+  },
+  {
+    "start": 62.5,
+    "end": 71,
+    "id": 6,
+    "mid": 66.75,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_06_mid_66.8s.jpg"
+  },
+  {
+    "start": 71,
+    "end": 75.533333,
+    "id": 7,
+    "mid": 73.2666665,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_07_mid_73.3s.jpg"
+  },
+  {
+    "start": 75.533333,
+    "end": 81.266667,
+    "id": 8,
+    "mid": 78.4,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_08_mid_78.4s.jpg"
+  },
+  {
+    "start": 81.266667,
+    "end": 111.7,
+    "id": 9,
+    "mid": 96.4833335,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_09_mid_96.5s.jpg"
+  },
+  {
+    "start": 111.7,
+    "end": 126.133333,
+    "id": 10,
+    "mid": 118.91666649999999,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_10_mid_118.9s.jpg"
+  },
+  {
+    "start": 126.133333,
+    "end": 155.466667,
+    "id": 11,
+    "mid": 140.8,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_11_mid_140.8s.jpg"
+  },
+  {
+    "start": 155.466667,
+    "end": 176.366667,
+    "id": 12,
+    "mid": 165.91666700000002,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_12_mid_165.9s.jpg"
+  },
+  {
+    "start": 176.366667,
+    "end": 205.566667,
+    "id": 13,
+    "mid": 190.966667,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_13_mid_191.0s.jpg"
+  },
+  {
+    "start": 205.566667,
+    "end": 281.566667,
+    "id": 14,
+    "mid": 243.566667,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_14_mid_243.6s.jpg"
+  },
+  {
+    "start": 281.566667,
+    "end": 294.133333,
+    "id": 15,
+    "mid": 287.85,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_15_mid_287.9s.jpg"
+  },
+  {
+    "start": 294.133333,
+    "end": 318.2,
+    "id": 16,
+    "mid": 306.1666665,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_16_mid_306.2s.jpg"
+  },
+  {
+    "start": 318.2,
+    "end": 360.966667,
+    "id": 17,
+    "mid": 339.5833335,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_17_mid_339.6s.jpg"
+  },
+  {
+    "start": 360.966667,
+    "end": 380.133333,
+    "id": 18,
+    "mid": 370.54999999999995,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_18_mid_370.5s.jpg"
+  },
+  {
+    "start": 380.133333,
+    "end": 401.933333,
+    "id": 19,
+    "mid": 391.03333299999997,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_19_mid_391.0s.jpg"
+  },
+  {
+    "start": 401.933333,
+    "end": 417.9,
+    "id": 20,
+    "mid": 409.9166665,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_20_mid_409.9s.jpg"
+  },
+  {
+    "start": 417.9,
+    "end": 427.666667,
+    "id": 21,
+    "mid": 422.7833335,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_21_mid_422.8s.jpg"
+  },
+  {
+    "start": 427.666667,
+    "end": 437.433333,
+    "id": 22,
+    "mid": 432.55,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_22_mid_432.6s.jpg"
+  },
+  {
+    "start": 437.433333,
+    "end": 464.333333,
+    "id": 23,
+    "mid": 450.883333,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_23_mid_450.9s.jpg"
+  },
+  {
+    "start": 464.333333,
+    "end": 479,
+    "id": 24,
+    "mid": 471.6666665,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_24_mid_471.7s.jpg"
+  },
+  {
+    "start": 479,
+    "end": 503.066667,
+    "id": 25,
+    "mid": 491.0333335,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_25_mid_491.0s.jpg"
+  },
+  {
+    "start": 503.066667,
+    "end": 535.7,
+    "id": 26,
+    "mid": 519.3833335,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_26_mid_519.4s.jpg"
+  },
+  {
+    "start": 535.7,
+    "end": 545.566667,
+    "id": 27,
+    "mid": 540.6333335,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_27_mid_540.6s.jpg"
+  },
+  {
+    "start": 545.566667,
+    "end": 559.066667,
+    "id": 28,
+    "mid": 552.316667,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_28_mid_552.3s.jpg"
+  },
+  {
+    "start": 559.066667,
+    "end": 595.266667,
+    "id": 29,
+    "mid": 577.166667,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_29_mid_577.2s.jpg"
+  },
+  {
+    "start": 595.266667,
+    "end": 598.366667,
+    "id": 30,
+    "mid": 596.816667,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_30_mid_596.8s.jpg"
+  },
+  {
+    "start": 598.366667,
+    "end": 609.8,
+    "id": 31,
+    "mid": 604.0833335,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_31_mid_604.1s.jpg"
+  },
+  {
+    "start": 609.8,
+    "end": 622.6,
+    "id": 32,
+    "mid": 616.2,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Story_8_Remake\\cut_frames\\scene_32_mid_616.2s.jpg"
+  }
+]

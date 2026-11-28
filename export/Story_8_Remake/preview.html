@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Preview Scenes</title>
+</head>
+<body style="margin:0; background:#000;">
+  <canvas id="c" width="720" height="1280"></canvas>
+  <script type="module">
+    import { renderScene } from './src/scenes.js';
+    const canvas = document.getElementById('c');
+    const ctx = canvas.getContext('2d');
+
+    window.drawTime = function(t) {
+      renderScene(ctx, t, 720, 1280);
+      return canvas.toDataURL('image/jpeg', 0.92);
+    };
+
+    window.renderReady = true;
+  </script>
+</body>
+</html>
