@@ -1,0 +1,93 @@
+[
+  {
+    "id": 0,
+    "start": 0,
+    "end": 50.2,
+    "mid": 25.1,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Office_Financial_Story_Remake\\cut_frames/scene_00_mid_25.1s.jpg"
+  },
+  {
+    "id": 1,
+    "start": 50.2,
+    "end": 66.9,
+    "mid": 58.550000000000004,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Office_Financial_Story_Remake\\cut_frames/scene_01_mid_58.6s.jpg"
+  },
+  {
+    "id": 2,
+    "start": 66.9,
+    "end": 111.933333,
+    "mid": 89.4166665,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Office_Financial_Story_Remake\\cut_frames/scene_02_mid_89.4s.jpg"
+  },
+  {
+    "id": 3,
+    "start": 111.933333,
+    "end": 120.266667,
+    "mid": 116.1,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Office_Financial_Story_Remake\\cut_frames/scene_03_mid_116.1s.jpg"
+  },
+  {
+    "id": 4,
+    "start": 120.266667,
+    "end": 151.866667,
+    "mid": 136.066667,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Office_Financial_Story_Remake\\cut_frames/scene_04_mid_136.1s.jpg"
+  },
+  {
+    "id": 5,
+    "start": 151.866667,
+    "end": 190.933333,
+    "mid": 171.4,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Office_Financial_Story_Remake\\cut_frames/scene_05_mid_171.4s.jpg"
+  },
+  {
+    "id": 6,
+    "start": 190.933333,
+    "end": 311.5,
+    "mid": 251.2166665,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Office_Financial_Story_Remake\\cut_frames/scene_06_mid_251.2s.jpg"
+  },
+  {
+    "id": 7,
+    "start": 311.5,
+    "end": 326.4,
+    "mid": 318.95,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Office_Financial_Story_Remake\\cut_frames/scene_07_mid_318.9s.jpg"
+  },
+  {
+    "id": 8,
+    "start": 326.4,
+    "end": 339.066667,
+    "mid": 332.73333349999996,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Office_Financial_Story_Remake\\cut_frames/scene_08_mid_332.7s.jpg"
+  },
+  {
+    "id": 9,
+    "start": 339.066667,
+    "end": 425.333333,
+    "mid": 382.2,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Office_Financial_Story_Remake\\cut_frames/scene_09_mid_382.2s.jpg"
+  },
+  {
+    "id": 10,
+    "start": 425.333333,
+    "end": 442,
+    "mid": 433.6666665,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Office_Financial_Story_Remake\\cut_frames/scene_10_mid_433.7s.jpg"
+  },
+  {
+    "id": 11,
+    "start": 442,
+    "end": 548.5,
+    "mid": 495.25,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Office_Financial_Story_Remake\\cut_frames/scene_11_mid_495.3s.jpg"
+  },
+  {
+    "id": 12,
+    "start": 548.5,
+    "end": 659.008,
+    "mid": 603.754,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Office_Financial_Story_Remake\\cut_frames/scene_12_mid_603.8s.jpg"
+  }
+]

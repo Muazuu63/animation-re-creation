@@ -1,0 +1,184 @@
+[
+  {
+    "id": 0,
+    "start": 0,
+    "end": 7.9,
+    "mid": 3.95,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Mirpur_Building_Story_Remake\\cut_frames/scene_00_mid_4.0s.jpg"
+  },
+  {
+    "id": 1,
+    "start": 7.9,
+    "end": 33.6,
+    "mid": 20.75,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Mirpur_Building_Story_Remake\\cut_frames/scene_01_mid_20.8s.jpg"
+  },
+  {
+    "id": 2,
+    "start": 33.6,
+    "end": 42.166667,
+    "mid": 37.8833335,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Mirpur_Building_Story_Remake\\cut_frames/scene_02_mid_37.9s.jpg"
+  },
+  {
+    "id": 3,
+    "start": 42.166667,
+    "end": 88,
+    "mid": 65.0833335,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Mirpur_Building_Story_Remake\\cut_frames/scene_03_mid_65.1s.jpg"
+  },
+  {
+    "id": 4,
+    "start": 88,
+    "end": 97.466667,
+    "mid": 92.7333335,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Mirpur_Building_Story_Remake\\cut_frames/scene_04_mid_92.7s.jpg"
+  },
+  {
+    "id": 5,
+    "start": 97.466667,
+    "end": 102.366667,
+    "mid": 99.916667,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Mirpur_Building_Story_Remake\\cut_frames/scene_05_mid_99.9s.jpg"
+  },
+  {
+    "id": 6,
+    "start": 102.366667,
+    "end": 129.8,
+    "mid": 116.08333350000001,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Mirpur_Building_Story_Remake\\cut_frames/scene_06_mid_116.1s.jpg"
+  },
+  {
+    "id": 7,
+    "start": 129.8,
+    "end": 222.566667,
+    "mid": 176.1833335,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Mirpur_Building_Story_Remake\\cut_frames/scene_07_mid_176.2s.jpg"
+  },
+  {
+    "id": 8,
+    "start": 222.566667,
+    "end": 285.733333,
+    "mid": 254.15,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Mirpur_Building_Story_Remake\\cut_frames/scene_08_mid_254.2s.jpg"
+  },
+  {
+    "id": 9,
+    "start": 285.733333,
+    "end": 361.433333,
+    "mid": 323.58333300000004,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Mirpur_Building_Story_Remake\\cut_frames/scene_09_mid_323.6s.jpg"
+  },
+  {
+    "id": 10,
+    "start": 361.433333,
+    "end": 407.966667,
+    "mid": 384.7,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Mirpur_Building_Story_Remake\\cut_frames/scene_10_mid_384.7s.jpg"
+  },
+  {
+    "id": 11,
+    "start": 407.966667,
+    "end": 424.4,
+    "mid": 416.1833335,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Mirpur_Building_Story_Remake\\cut_frames/scene_11_mid_416.2s.jpg"
+  },
+  {
+    "id": 12,
+    "start": 424.4,
+    "end": 431.933333,
+    "mid": 428.1666665,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Mirpur_Building_Story_Remake\\cut_frames/scene_12_mid_428.2s.jpg"
+  },
+  {
+    "id": 13,
+    "start": 431.933333,
+    "end": 443.566667,
+    "mid": 437.75,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Mirpur_Building_Story_Remake\\cut_frames/scene_13_mid_437.8s.jpg"
+  },
+  {
+    "id": 14,
+    "start": 443.566667,
+    "end": 447.566667,
+    "mid": 445.566667,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Mirpur_Building_Story_Remake\\cut_frames/scene_14_mid_445.6s.jpg"
+  },
+  {
+    "id": 15,
+    "start": 447.566667,
+    "end": 460.666667,
+    "mid": 454.116667,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Mirpur_Building_Story_Remake\\cut_frames/scene_15_mid_454.1s.jpg"
+  },
+  {
+    "id": 16,
+    "start": 460.666667,
+    "end": 512.433333,
+    "mid": 486.54999999999995,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Mirpur_Building_Story_Remake\\cut_frames/scene_16_mid_486.5s.jpg"
+  },
+  {
+    "id": 17,
+    "start": 512.433333,
+    "end": 528.066667,
+    "mid": 520.25,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Mirpur_Building_Story_Remake\\cut_frames/scene_17_mid_520.3s.jpg"
+  },
+  {
+    "id": 18,
+    "start": 528.066667,
+    "end": 535.3,
+    "mid": 531.6833335,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Mirpur_Building_Story_Remake\\cut_frames/scene_18_mid_531.7s.jpg"
+  },
+  {
+    "id": 19,
+    "start": 535.3,
+    "end": 539.9,
+    "mid": 537.5999999999999,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Mirpur_Building_Story_Remake\\cut_frames/scene_19_mid_537.6s.jpg"
+  },
+  {
+    "id": 20,
+    "start": 539.9,
+    "end": 591.4,
+    "mid": 565.65,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Mirpur_Building_Story_Remake\\cut_frames/scene_20_mid_565.6s.jpg"
+  },
+  {
+    "id": 21,
+    "start": 591.4,
+    "end": 657.733333,
+    "mid": 624.5666665,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Mirpur_Building_Story_Remake\\cut_frames/scene_21_mid_624.6s.jpg"
+  },
+  {
+    "id": 22,
+    "start": 657.733333,
+    "end": 669.533333,
+    "mid": 663.633333,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Mirpur_Building_Story_Remake\\cut_frames/scene_22_mid_663.6s.jpg"
+  },
+  {
+    "id": 23,
+    "start": 669.533333,
+    "end": 685.466667,
+    "mid": 677.5,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Mirpur_Building_Story_Remake\\cut_frames/scene_23_mid_677.5s.jpg"
+  },
+  {
+    "id": 24,
+    "start": 685.466667,
+    "end": 696.7,
+    "mid": 691.0833335,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Mirpur_Building_Story_Remake\\cut_frames/scene_24_mid_691.1s.jpg"
+  },
+  {
+    "id": 25,
+    "start": 696.7,
+    "end": 701.44,
+    "mid": 699.07,
+    "frame": "C:\\Users\\makhl\\OneDrive\\Documents\\animation re-creation\\export\\Mirpur_Building_Story_Remake\\cut_frames/scene_25_mid_699.1s.jpg"
+  }
+]
