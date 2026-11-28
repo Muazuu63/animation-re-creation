@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>Clean Render Harness - Nosto Speaker</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #000;
+      overflow: hidden;
+    }
+    #canvas {
+      width: 720px;
+      height: 1280px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" width="720" height="1280"></canvas>
+
+  <script src="src/characters.js"></script>
+  <script src="src/scenes.js"></script>
+
+  <script>
+    let ws = null;
+    window.onerror = function(msg, url, line) {
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send('ERROR: ' + msg + ' at line ' + line);
+      }
+      console.error(msg, line);
+    };
+
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const TOTAL_DURATION = 114.966667;
+    const FPS = 30;
+    const TOTAL_FRAMES = Math.ceil(TOTAL_DURATION * FPS); // 3450 frames
+
+    window.startRender = async function() {
+      try {
+        console.log('Connecting to WebSocket server on port 3337...');
+        ws = new WebSocket('ws://localhost:3337');
+        ws.binaryType = 'arraybuffer';
+
+        await new Promise((resolve, reject) => {
+          ws.onopen = resolve;
+          ws.onerror = reject;
+        });
+
+        console.log('Connected! Rendering total frames:', TOTAL_FRAMES);
+
+        for (let f = 0; f < TOTAL_FRAMES; f++) {
+          const t = f / FPS;
+          renderFrameNosto(ctx, t);
+
+          const blob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', 0.92));
+          const buf = await blob.arrayBuffer();
+
+          // Lockstep ACK
+          await new Promise(resolve => {
+            ws.onmessage = () => resolve();
+            ws.send(buf);
+          });
+        }
+
+        ws.send('DONE');
+        console.log('Finished all frames. Sent DONE signal.');
+      } catch (err) {
+        if (ws && ws.readyState === WebSocket.OPEN) {
+          ws.send('ERROR: ' + err.message);
+        }
+        console.error(err);
+      }
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(window.startRender, 300);
+    });
+  </script>
+</body>
+</html>
